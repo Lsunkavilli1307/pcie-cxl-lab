@@ -1,0 +1,23 @@
+/* Linker script template: @FLASH_ORIGIN@/@FLASH_LEN@/@RAM_ORIGIN@ filled in by the Makefile.
+ * bootloader: flash 0x08000000 (16 KiB), RAM from 0x20000000
+ * app slot A: flash 0x08004100, slot B: 0x08020100 (after the 256-byte image header);
+ *             the first 0xC0 bytes of RAM hold the relocated vector table */
+MEMORY
+{
+	FLASH (rx)  : ORIGIN = @FLASH_ORIGIN@, LENGTH = @FLASH_LEN@
+	RAM   (rwx) : ORIGIN = @RAM_ORIGIN@,   LENGTH = 0x20008000 - @RAM_ORIGIN@
+}
+_estack = 0x20008000;
+_sram_vectors = 0x20000000;
+ENTRY(Reset_Handler)
+SECTIONS
+{
+	.text : {
+		KEEP(*(.isr_vector))
+		*(.text*) *(.rodata*)
+		. = ALIGN(4);
+	} > FLASH
+	_sidata = LOADADDR(.data);
+	.data : { _sdata = .; *(.data*) . = ALIGN(4); _edata = .; } > RAM AT > FLASH
+	.bss  : { _sbss = .; *(.bss*) *(COMMON) . = ALIGN(4); _ebss = .; } > RAM
+}
