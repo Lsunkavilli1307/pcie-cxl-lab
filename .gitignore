@@ -1,0 +1,14 @@
+out/
+ext/
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+modules.order
+Module.symvers
+*.elf
+*.bin
+*.map
+build/
