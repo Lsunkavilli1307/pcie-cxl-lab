@@ -4,8 +4,8 @@ Minimal QMP client for manual experiments.
 
   tools/qmp.py SOCK cmd device_del id=acc0
   tools/qmp.py SOCK cmd device_add driver=vaccel id=acc1 bus=rp1
-  tools/qmp.py SOCK hmp "pcie_aer_inject_error acc0 CMPLT_ABORT"      # host-side AER injection
-  tools/qmp.py SOCK hmp "pcie_aer_inject_error -c acc0 BAD_TLP"       # -c = correctable
+  tools/qmp.py SOCK hmp "pcie_aer_inject_error acc0 COMP_ABORT"      # host-side AER injection
+  tools/qmp.py SOCK hmp "pcie_aer_inject_error acc0 BAD_TLP"       # a correctable error name
   tools/qmp.py SOCK hmp "info pci"
   tools/qmp.py SOCK cmd cxl-inject-poison path=/machine/peripheral/cxl-mem0 start=2048 length=256
 
