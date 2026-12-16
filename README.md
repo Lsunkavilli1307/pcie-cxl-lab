@@ -10,7 +10,7 @@ Every POC builds and runs from one command, and prints PASS/FAIL checks.
 |---|---|---|---|
 | [0](poc0-edu-driver) | Warm-up: PCI driver for QEMU's `edu` device | probe, BARs, MSI, DMA mask, coherent DMA | 14 checks |
 | [1](poc1-vaccel) | **vaccel**: virtual PCIe accelerator, QEMU device model + Linux driver | device modelling, command ring, doorbell, fence, MSI-X/INTx, BAR mmap, input validation | 18 checks × 2 IRQ modes + bench |
-| [2](poc2-baremetal-host) | Bare-metal AArch64 PCIe host stack | ECAM, enumeration, BAR sizing, bridge windows, capabilities, GICv2m MSI-X, vector table | 16 checks |
+| [2](poc2-baremetal-host) | Bare-metal AArch64 PCIe host stack | ECAM, enumeration, BAR sizing, bridge windows, capabilities, GICv2m MSI-X, vector table | 14 checks |
 | [3](poc3-aer-hotplug) | Error recovery, resets, hot-plug | AER (corr./non-fatal/fatal), hang recovery, FLR, pciehp, QMP automation, object lifetime | 21 checks |
 | [4](poc4-cxl) | CXL 2.0 Type-3 memory | CEDT/CFMWS, HDM decoders, interleaved regions, mailbox, poison, NUMA tiering, device-DAX | 14 checks |
 | [5](poc5-retimer-fw) | Retimer management firmware (STM32F091 + BeagleBone) | LTSSM/EQ sequencing, fallback, telemetry, I2C target, A/B update + rollback, bootloader, watchdog | 28 checks |
