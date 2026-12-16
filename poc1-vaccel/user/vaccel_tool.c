@@ -8,6 +8,7 @@
  *   vaccel_tool [-d ...] inject <1..4>     fault injection (see vaccel_hw.h)
  *   vaccel_tool [-d ...] submit-nop        one NOP job, prints result (used by POC 3)
  *   vaccel_tool [-d ...] reset
+ *   vaccel_tool [-d ...] hold <sec>        keep device open (hot-unplug test)
  */
 #include <errno.h>
 #include <fcntl.h>
@@ -295,6 +296,17 @@ int main(int argc, char **argv)
 		printf("submit-nop: %s (%s), %.1f us\n", r ? "error" : "ok",
 		       r ? strerror(-r) : "status OK", el / 1e3);
 		return r ? 1 : 0;
+	}
+	if (!strcmp(c, "hold") && a + 1 < argc) {
+		/* keep the device open and mapped across a hot-unplug, then try to use it */
+		map_buffers();
+		printf("hold: device open and mapped, sleeping %s s\n", argv[a + 1]);
+		fflush(stdout);
+		sleep(atoi(argv[a + 1]));
+		struct vaccel_job j = { .opcode = VACCEL_OP_NOP };
+		int r = submit(&j, 1, NULL);
+		printf("hold: submit after sleep -> %s\n", r ? strerror(-r) : "ok");
+		return 0;
 	}
 	if (!strcmp(c, "reset"))
 		return ioctl(fd, VACCEL_IOC_RESET) < 0 ? 1 : 0;

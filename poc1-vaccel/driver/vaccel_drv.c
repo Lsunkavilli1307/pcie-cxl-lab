@@ -711,7 +711,7 @@ static struct pci_driver vaccel_driver = {
 	.probe = vaccel_probe,
 	.remove = vaccel_remove,
 	.err_handler = &vaccel_err_handlers,
-	.driver.dev_groups = vaccel_groups,
+	.dev_groups = vaccel_groups,      /* sysfs: recoveries, aer_events, ... */
 };
 module_pci_driver(vaccel_driver);
 
